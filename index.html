@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Her Garden · a garden that never wilts</title>
+    <meta name="description" content="A 3D valley of flowers made entirely with code: golden hour fades to a moonlit night, and fireflies write a message in the air." />
+    <meta name="theme-color" content="#cfe3ee" />
+    <meta property="og:title" content="Her Garden" />
+    <meta property="og:description" content="She loves flowers… so I coded her a garden that never wilts." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E" />
+    <!-- start the big textures downloading while the JS is still parsing -->
+    <link rel="preload" as="image" type="image/webp" href="garden/atlas.webp" crossorigin="anonymous" />
+    <link rel="preload" as="image" type="image/webp" href="night/night-atlas.webp" crossorigin="anonymous" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #cfe3ee; }
+      #boot { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+        background: radial-gradient(120% 90% at 50% 100%, #f6c59b 0%, #e8b8a0 35%, #b9cfe0 75%, #cfe3ee 100%); color: #fff;
+        font: italic 500 28px/1.2 Georgia, 'Times New Roman', serif; text-shadow: 0 1px 12px rgba(80, 40, 20, .35); transition: opacity .8s ease; }
+      #boot.done { opacity: 0; pointer-events: none; }
+      #boot small { font: 400 13px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .8; font-style: normal; }
+      #boot .track { width: min(220px, 50vw); height: 2px; background: rgba(255, 255, 255, .35); border-radius: 2px; overflow: hidden; }
+      #boot-bar { height: 100%; background: #fff; transform: scaleX(.08); transform-origin: left; transition: transform .3s ease; }
+      @media (prefers-reduced-motion: reduce) { #boot, #boot-bar { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="boot" role="status" aria-live="polite">
+      <div>planting the garden…</div>
+      <div class="track"><div id="boot-bar"></div></div>
+      <small>made entirely with code</small>
+    </div>
+    <div id="root"></div>
+    <noscript>This garden is drawn with JavaScript and WebGL. Please turn JavaScript on.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

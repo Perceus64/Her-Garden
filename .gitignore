@@ -1,0 +1,5 @@
+node_modules
+dist
+dist-single
+*.mp4
+__pycache__
